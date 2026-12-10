@@ -9,7 +9,7 @@ const LIMITES = { nome: 100, email: 254, assunto: 150, mensagem: 5000 };
 
 // Classes compartilhadas pelos campos do formulário (nos dois temas)
 const classeCampo =
-  "w-full rounded-lg border border-zinc-300 bg-white px-4 py-3 text-zinc-950 placeholder:text-zinc-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-400 dark:focus-visible:outline-lime-400";
+  "w-full rounded-lg border border-zinc-300 bg-white px-4 py-3 text-zinc-950 placeholder:text-zinc-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordo dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-400 dark:focus-visible:outline-dourado-claro";
 
 // Link do WhatsApp: a mensagem precisa ser codificada para caber na URL (espaços, acentos...)
 const linkWhatsapp = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
@@ -88,7 +88,7 @@ const Contact = () => {
           href={linkWhatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-lime-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-lime-800 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-700 dark:bg-lime-400 dark:text-zinc-950 dark:hover:bg-lime-300 dark:focus-visible:outline-lime-400"
+          className="inline-flex items-center gap-2 btn-dourado rounded-full bg-bordo px-6 py-3 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordo dark:bg-off dark:text-bordo dark:focus-visible:outline-dourado-claro"
         >
           <FaWhatsapp aria-hidden="true" size={20} />
           Chamar no WhatsApp
@@ -166,7 +166,7 @@ const Contact = () => {
         <button
           type="submit"
           disabled={enviando}
-          className="inline-flex items-center justify-center rounded-full bg-lime-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-lime-800 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-700 dark:bg-lime-400 dark:text-zinc-950 dark:hover:bg-lime-300 dark:focus-visible:outline-lime-400"
+          className="inline-flex items-center justify-center rounded-full bg-bordo px-6 py-3 font-semibold text-white transition-colors hover:bg-bordo-escuro disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordo dark:bg-dourado-claro dark:text-grafite dark:hover:bg-off dark:focus-visible:outline-dourado-claro"
         >
           {enviando ? "Enviando..." : "Enviar mensagem"}
         </button>
@@ -180,7 +180,7 @@ const Contact = () => {
             </p>
           )}
           {status === "sucesso" && (
-            <p className="text-lime-700 dark:text-lime-400">
+            <p className="text-bordo dark:text-dourado-claro">
               Mensagem enviada! Responderei em breve.
             </p>
           )}

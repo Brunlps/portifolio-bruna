@@ -14,7 +14,7 @@ const NavContent = ({ activeId, onNavigate }) => (
           onClick={onNavigate}
           aria-current={ativo ? "location" : undefined}
           className={
-            ativo ? "font-semibold text-lime-700 dark:text-lime-400" : undefined
+            ativo ? "font-semibold text-bordo dark:text-dourado-claro" : undefined
           }
         >
           {rotulo}

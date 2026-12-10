@@ -14,12 +14,12 @@ const Stack = () => (
       {stack.map(({ nome, icone: Icone }) => (
         <li
           key={nome}
-          className="flex items-center gap-3 rounded-xl border border-zinc-200 p-4 transition-colors hover:border-lime-700 motion-reduce:transition-none dark:border-zinc-800 dark:hover:border-lime-400"
+          className="flex items-center gap-3 rounded-xl border border-zinc-200 p-4 transition-colors hover:border-bordo motion-reduce:transition-none dark:border-zinc-800 dark:hover:border-dourado-claro"
         >
           <Icone
             aria-hidden="true"
             size={28}
-            className="shrink-0 text-lime-700 dark:text-lime-400"
+            className="shrink-0 text-bordo dark:text-dourado-claro"
           />
           <span className="font-medium">{nome}</span>
         </li>

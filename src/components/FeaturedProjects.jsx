@@ -6,7 +6,7 @@ import { featuredProjects, projetosIntro } from "../data/portfolio";
 const ehUrl = (valor) => typeof valor === "string" && valor.startsWith("http");
 
 const estiloLink =
-  "inline-flex items-center gap-1 font-semibold text-lime-700 hover:underline motion-reduce:transition-none dark:text-lime-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-700 dark:focus-visible:outline-lime-400";
+  "inline-flex items-center gap-1 font-semibold text-bordo hover:underline motion-reduce:transition-none dark:text-dourado-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordo dark:focus-visible:outline-dourado-claro";
 
 const FeaturedProjects = () => (
   <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12">
@@ -22,10 +22,10 @@ const FeaturedProjects = () => (
         ({ slug, titulo, descricao, tecnologias, repo, demo }, index) => (
           <li
             key={slug}
-            className="flex flex-col gap-4 rounded-2xl border border-zinc-200 p-6 transition-colors hover:border-lime-700 motion-reduce:transition-none dark:border-zinc-800 dark:hover:border-lime-400"
+            className="flex flex-col gap-4 rounded-2xl border border-zinc-200 p-6 transition-colors hover:border-bordo motion-reduce:transition-none dark:border-zinc-800 dark:hover:border-dourado-claro"
           >
             {/* index começa em 0: soma 1 e completa com zero à esquerda (01, 02...) */}
-            <span className="font-display text-2xl text-lime-700 dark:text-lime-400">
+            <span className="font-display text-2xl text-bordo dark:text-dourado-claro">
               {String(index + 1).padStart(2, "0")}
             </span>
             <h3 className="font-display text-4xl">{titulo}</h3>
