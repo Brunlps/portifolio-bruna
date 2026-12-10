@@ -63,13 +63,13 @@
   transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
-.btn-dourado:hover,
-.btn-dourado:focus-visible {
+.btn-dourado:not(:disabled):hover,
+.btn-dourado:not(:disabled):focus-visible {
   color: var(--color-bordo-escuro);
 }
 
-.btn-dourado:hover::before,
-.btn-dourado:focus-visible::before {
+.btn-dourado:not(:disabled):hover::before,
+.btn-dourado:not(:disabled):focus-visible::before {
   transform: translateX(0);
 }
 
@@ -85,8 +85,8 @@
     opacity: 0;
   }
 
-  .btn-dourado:hover::before,
-  .btn-dourado:focus-visible::before {
+  .btn-dourado:not(:disabled):hover::before,
+  .btn-dourado:not(:disabled):focus-visible::before {
     transform: none;
     opacity: 1;
   }

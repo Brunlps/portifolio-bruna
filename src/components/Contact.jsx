@@ -166,7 +166,7 @@ const Contact = () => {
         <button
           type="submit"
           disabled={enviando}
-          className="inline-flex items-center justify-center rounded-full bg-bordo px-6 py-3 font-semibold text-white transition-colors hover:bg-bordo-escuro disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordo dark:bg-dourado-claro dark:text-grafite dark:hover:bg-off dark:focus-visible:outline-dourado-claro"
+          className="btn-dourado inline-flex items-center justify-center rounded-full bg-bordo px-6 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordo dark:bg-off dark:text-bordo dark:focus-visible:outline-dourado-claro"
         >
           {enviando ? "Enviando..." : "Enviar mensagem"}
         </button>
