@@ -5,6 +5,7 @@ import { FiMail, FiMapPin } from "react-icons/fi";
 import { contact, profile } from "../data/portfolio";
 
 const CAMPOS_VAZIOS = { nome: "", email: "", assunto: "", mensagem: "" };
+const LIMITES = { nome: 100, email: 254, assunto: 150, mensagem: 5000 };
 
 // Classes compartilhadas pelos campos do formulário (nos dois temas)
 const classeCampo =
@@ -27,18 +28,32 @@ const Contact = () => {
   // Atualiza só o campo que mudou (o `name` do input é a chave em `valores`)
   const handleChange = (evento) => {
     const { name, value } = evento.target;
+    if (!(name in LIMITES)) return;
     setValores((anterior) => ({ ...anterior, [name]: value }));
   };
 
   const handleSubmit = async (evento) => {
     // Impede o navegador de recarregar a página no envio do formulário
     evento.preventDefault();
-    if (!formspreeConfigurado) return;
+    if (!formspreeConfigurado || status === "enviando") return;
+
+    const dados = Object.fromEntries(
+      Object.entries(valores).map(([campo, valor]) => [campo, valor.trim()]),
+    );
+    if (
+      Object.entries(dados).some(
+        ([campo, valor]) => !valor || valor.length > LIMITES[campo],
+      ) ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dados.email)
+    ) {
+      setStatus("erro");
+      return;
+    }
 
     setStatus("enviando");
     try {
       // POST em JSON; o header Accept faz o Formspree responder JSON em vez de redirecionar
-      await axios.post(`https://formspree.io/f/${contact.formspreeId}`, valores, {
+      await axios.post(`https://formspree.io/f/${contact.formspreeId}`, dados, {
         headers: { Accept: "application/json" },
       });
       // Só chega aqui se o Formspree respondeu com sucesso: agora podemos limpar
@@ -91,6 +106,7 @@ const Contact = () => {
             type="text"
             autoComplete="name"
             required
+            maxLength={LIMITES.nome}
             value={valores.nome}
             onChange={handleChange}
             className={classeCampo}
@@ -107,6 +123,7 @@ const Contact = () => {
             type="email"
             autoComplete="email"
             required
+            maxLength={LIMITES.email}
             value={valores.email}
             onChange={handleChange}
             className={classeCampo}
@@ -122,6 +139,7 @@ const Contact = () => {
             name="assunto"
             type="text"
             required
+            maxLength={LIMITES.assunto}
             value={valores.assunto}
             onChange={handleChange}
             className={classeCampo}
@@ -137,6 +155,8 @@ const Contact = () => {
             name="mensagem"
             rows={5}
             required
+            maxLength={LIMITES.mensagem}
+            minLength={1}
             value={valores.mensagem}
             onChange={handleChange}
             className={classeCampo}
