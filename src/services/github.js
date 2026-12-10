@@ -12,10 +12,30 @@ export const getPortfolioRepos = async (signal) => {
   // 1) Uma única chamada: a lista já traz o campo `topics` de cada repositório
   const { data } = await axios.get(URL_REPOS, { signal });
 
+  if (!Array.isArray(data)) return [];
+
+  const httpsUrl = (value) => {
+    if (typeof value !== "string") return null;
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" ? url.href : null;
+    } catch {
+      return null;
+    }
+  };
+
   return (
     data
       // 2) Fica só com o que não é fork e tem o topic "portfolio"
-      .filter((repo) => !repo.fork && repo.topics?.includes(TOPIC))
+      .filter(
+        (repo) =>
+          repo &&
+          !repo.fork &&
+          Array.isArray(repo.topics) &&
+          repo.topics.includes(TOPIC) &&
+          typeof repo.name === "string" &&
+          httpsUrl(repo.html_url),
+      )
       // 3) Devolve apenas os campos que a tela usa
       .map(
         ({
@@ -25,7 +45,20 @@ export const getPortfolioRepos = async (signal) => {
           stargazers_count,
           updated_at,
           html_url,
-        }) => ({ name, description, language, stargazers_count, updated_at, html_url }),
+        }) => ({
+          name,
+          description: typeof description === "string" ? description : "",
+          language: typeof language === "string" ? language : "",
+          stargazers_count:
+            Number.isSafeInteger(stargazers_count) && stargazers_count >= 0
+              ? stargazers_count
+              : 0,
+          updated_at:
+            typeof updated_at === "string" && !Number.isNaN(Date.parse(updated_at))
+              ? updated_at
+              : new Date(0).toISOString(),
+          html_url: httpsUrl(html_url),
+        }),
       )
   );
 };

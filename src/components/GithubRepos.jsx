@@ -11,6 +11,15 @@ const formatarData = new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium" });
 // Já aparecem em "Projetos"; comparamos em minúsculas para não depender de maiúsculas
 const urlsDestaque = featuredProjects.map(({ repo }) => repo.toLowerCase());
 
+const ehUrlHttps = (valor) => {
+  if (typeof valor !== "string") return false;
+  try {
+    return new URL(valor).protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
 const foco =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-700 dark:focus-visible:outline-lime-400";
 
@@ -29,7 +38,10 @@ const GithubRepos = () => {
       .then((lista) => {
         // Tira os que já estão nos projetos em destaque
         setRepos(
-          lista.filter(({ html_url }) => !urlsDestaque.includes(html_url.toLowerCase())),
+          lista.filter(
+            ({ html_url }) =>
+              ehUrlHttps(html_url) && !urlsDestaque.includes(html_url.toLowerCase()),
+          ),
         );
         setCarregando(false);
       })
