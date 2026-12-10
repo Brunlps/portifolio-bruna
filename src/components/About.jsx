@@ -21,7 +21,7 @@ const About = () => (
       <p className="text-zinc-600 dark:text-zinc-400">{profile.bioCompleta}</p>
       <a
         href="#contato"
-        className="inline-flex items-center gap-2 rounded-full bg-lime-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-lime-800 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-700 dark:bg-lime-400 dark:text-zinc-950 dark:hover:bg-lime-300 dark:focus-visible:outline-lime-400"
+        className="inline-flex items-center gap-2 btn-dourado rounded-full bg-bordo px-6 py-3 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordo dark:bg-off dark:text-bordo dark:focus-visible:outline-dourado-claro"
       >
         Vamos conversar
         <FiArrowUpRight aria-hidden="true" size={20} />

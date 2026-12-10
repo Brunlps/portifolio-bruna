@@ -2,26 +2,29 @@ import { profile, socials } from "../data/portfolio";
 
 // Classes de foco e destaque repetidas nos links e no botão
 const foco =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-700 dark:focus-visible:outline-lime-400";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordo dark:focus-visible:outline-dourado-claro";
 
 const Hero = () => (
   // Mobile: 1 coluna (texto e depois imagem). lg: 12 colunas, texto em 7 e imagem em 5
   <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-12 lg:grid-cols-12 lg:gap-12">
     <div className="flex flex-col items-start gap-6 lg:col-span-7">
       {/* Foto de perfil redonda, só no mobile */}
-      <div className="size-32 self-center overflow-hidden rounded-full border-2 border-lime-700 bg-zinc-200 sm:size-36 dark:border-lime-400 dark:bg-zinc-800 lg:hidden">
-        <img
-          src="/avatar.webp"
-          alt={`Ilustração de ${profile.nome} tirando uma selfie no espelho`}
-          width="144"
-          height="144"
-          className="h-full w-full scale-125 object-cover object-[center_20%]"
-        />
+      {/* A borda em degradê (dourado para bordô) é o fundo do div de fora; o p-[3px] deixa só o anel à mostra */}
+      <div className="size-32 self-center rounded-full bg-linear-[145deg] from-dourado to-bordo p-[3px] sm:size-36 lg:hidden">
+        <div className="size-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+          <img
+            src="/avatar.webp"
+            alt={`Ilustração de ${profile.nome} tirando uma selfie no espelho`}
+            width="144"
+            height="144"
+            className="h-full w-full scale-125 object-cover object-[center_20%]"
+          />
+        </div>
       </div>
 
       <h1 className="font-display text-6xl leading-none sm:text-7xl lg:text-8xl">
         <span className="block">Olá, eu sou</span>
-        <span className="block animate-pulse text-lime-700 motion-reduce:animate-none dark:text-lime-400">
+        <span className="block animate-pulse text-bordo motion-reduce:animate-none dark:text-dourado-claro">
           {profile.nome}
         </span>
       </h1>
@@ -42,7 +45,7 @@ const Hero = () => (
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 text-zinc-700 transition-colors hover:text-lime-700 motion-reduce:transition-none dark:text-zinc-300 dark:hover:text-lime-400 ${foco}`}
+              className={`inline-flex items-center gap-2 text-zinc-700 transition-colors hover:text-bordo motion-reduce:transition-none dark:text-zinc-300 dark:hover:text-dourado-claro ${foco}`}
             >
               <Icone aria-hidden="true" size={20} />
               {nome}
@@ -53,7 +56,7 @@ const Hero = () => (
 
       <a
         href="#contato"
-        className={`rounded-full bg-lime-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-lime-800 motion-reduce:transition-none dark:bg-lime-400 dark:text-zinc-950 dark:hover:bg-lime-300 ${foco}`}
+        className={`btn-dourado rounded-full bg-bordo px-6 py-3 font-semibold text-white dark:bg-off dark:text-bordo ${foco}`}
       >
         Vamos conversar
       </a>

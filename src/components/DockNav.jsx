@@ -2,7 +2,7 @@ import { navLinks } from "../data/portfolio";
 import ThemeToggle from "./ThemeToggle";
 
 // Menu flutuante do desktop (a partir de lg).
-// activeId é o id da seção ativa: esse link ganha o destaque lime.
+// activeId é o id da seção ativa: esse link ganha o destaque dourado.
 const DockNav = ({ activeId, theme, onToggleTheme }) => (
   <nav
     aria-label="Navegação principal"
@@ -15,9 +15,9 @@ const DockNav = ({ activeId, theme, onToggleTheme }) => (
           key={id}
           href={`#${id}`}
           aria-current={ativo ? "location" : undefined}
-          className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-700 dark:focus-visible:outline-lime-400 ${
+          className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordo dark:focus-visible:outline-dourado-claro ${
             ativo
-              ? "bg-lime-400 text-zinc-950"
+              ? "bg-dourado-claro text-grafite"
               : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
           }`}
         >
@@ -29,7 +29,7 @@ const DockNav = ({ activeId, theme, onToggleTheme }) => (
     <ThemeToggle
       theme={theme}
       onToggle={onToggleTheme}
-      className="rounded-full p-2 text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-700 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:focus-visible:outline-lime-400"
+      className="rounded-full p-2 text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordo dark:text-zinc-300 dark:hover:bg-zinc-800 dark:focus-visible:outline-dourado-claro"
     />
   </nav>
 );

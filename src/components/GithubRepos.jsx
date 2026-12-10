@@ -21,7 +21,7 @@ const ehUrlHttps = (valor) => {
 };
 
 const foco =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-700 dark:focus-visible:outline-lime-400";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordo dark:focus-visible:outline-dourado-claro";
 
 const GithubRepos = () => {
   // Três estados: carregando (começa true), erro e a lista de repositórios
@@ -80,7 +80,7 @@ const GithubRepos = () => {
             href={perfilGithub}
             target="_blank"
             rel="noopener noreferrer"
-            className={`font-semibold text-lime-700 hover:underline dark:text-lime-400 ${foco}`}
+            className={`font-semibold text-bordo hover:underline dark:text-dourado-claro ${foco}`}
           >
             Veja todos no meu perfil do GitHub
           </a>
@@ -95,7 +95,7 @@ const GithubRepos = () => {
             href={perfilGithub}
             target="_blank"
             rel="noopener noreferrer"
-            className={`font-semibold text-lime-700 hover:underline dark:text-lime-400 ${foco}`}
+            className={`font-semibold text-bordo hover:underline dark:text-dourado-claro ${foco}`}
           >
             Veja todos os meus projetos no GitHub
           </a>
@@ -109,13 +109,13 @@ const GithubRepos = () => {
             ({ name, description, language, stargazers_count, updated_at, html_url }) => (
               <li
                 key={html_url}
-                className="flex flex-col gap-3 rounded-2xl border border-zinc-200 p-6 transition-colors hover:border-lime-700 motion-reduce:transition-none dark:border-zinc-800 dark:hover:border-lime-400"
+                className="flex flex-col gap-3 rounded-2xl border border-zinc-200 p-6 transition-colors hover:border-bordo motion-reduce:transition-none dark:border-zinc-800 dark:hover:border-dourado-claro"
               >
                 <a
                   href={html_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 font-semibold hover:text-lime-700 dark:hover:text-lime-400 ${foco}`}
+                  className={`inline-flex items-center gap-2 font-semibold hover:text-bordo dark:hover:text-dourado-claro ${foco}`}
                 >
                   {name}
                   <FiExternalLink aria-hidden="true" size={16} />

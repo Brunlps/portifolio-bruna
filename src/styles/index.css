@@ -7,6 +7,14 @@
 @theme {
   --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
+
+  /* Paleta do Linktree */
+  --color-bordo: #6d1a2a;
+  --color-bordo-escuro: #4e111e;
+  --color-off: #f7f3ee;
+  --color-grafite: #2e2e33;
+  --color-dourado: #b8862b;
+  --color-dourado-claro: #d4a74a;
 }
 
 @layer base {
@@ -23,7 +31,7 @@
 
   /* Cor do texto selecionado */
   ::selection {
-    @apply bg-lime-300 text-zinc-950 dark:bg-lime-400;
+    @apply bg-dourado-claro text-grafite;
   }
 }
 
@@ -33,4 +41,53 @@
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Botões cheios: preenchimento dourado que desliza da esquerda no hover/foco,
+   como no Linktree. Fora de @layer para ganhar das classes de cor do Tailwind. Transição lenta (0,8s); o texto só muda de cor para manter o contraste. */
+
+.btn-dourado {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.8s ease;
+}
+
+.btn-dourado::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-dourado);
+  transform: translateX(-101%);
+  transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.btn-dourado:not(:disabled):hover,
+.btn-dourado:not(:disabled):focus-visible {
+  color: var(--color-bordo-escuro);
+}
+
+.btn-dourado:not(:disabled):hover::before,
+.btn-dourado:not(:disabled):focus-visible::before {
+  transform: translateX(0);
+}
+
+/* Quem pediu menos movimento: sem animação e sem transform, o dourado só aparece */
+@media (prefers-reduced-motion: reduce) {
+  .btn-dourado,
+  .btn-dourado::before {
+    transition: none;
+  }
+
+  .btn-dourado::before {
+    transform: none;
+    opacity: 0;
+  }
+
+  .btn-dourado:not(:disabled):hover::before,
+  .btn-dourado:not(:disabled):focus-visible::before {
+    transform: none;
+    opacity: 1;
+  }
 }

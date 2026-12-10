@@ -2,7 +2,7 @@
 // Em `icone` guardamos o componente do react-icons (sem JSX), ex.: icone: FaGithub.
 // Quem usa renderiza assim: const Icone = item.icone; <Icone />
 
-import { FaCss3Alt, FaGithub, FaJava, FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaJava, FaLinkedin } from "react-icons/fa";
 import {
   FiBriefcase,
   FiCode,
@@ -17,7 +17,6 @@ import {
 import {
   SiFastapi,
   SiGit,
-  SiHtml5,
   SiJavascript,
   SiPython,
   SiReact,
@@ -80,17 +79,16 @@ export const servicos = [
 export const stackIntro =
   "As ferramentas que uso para construir sites rápidos, seguros e fáceis de manter.";
 
+// Front-end primeiro, depois ferramentas gerais e o back-end no final
 export const stack = [
+  { nome: "JavaScript", icone: SiJavascript, categoria: "Frontend" },
+  { nome: "React", icone: SiReact, categoria: "Frontend" },
+  { nome: "Tailwind CSS", icone: SiTailwindcss, categoria: "Frontend" },
+  { nome: "Git", icone: SiGit, categoria: "Ferramentas" },
   { nome: "Python", icone: SiPython, categoria: "Backend" },
   { nome: "FastAPI", icone: SiFastapi, categoria: "Backend" },
   { nome: "Java", icone: FaJava, categoria: "Backend" },
   { nome: "Spring Boot", icone: SiSpringboot, categoria: "Backend" },
-  { nome: "HTML", icone: SiHtml5, categoria: "Frontend" },
-  { nome: "CSS", icone: FaCss3Alt, categoria: "Frontend" },
-  { nome: "Tailwind CSS", icone: SiTailwindcss, categoria: "Frontend" },
-  { nome: "JavaScript", icone: SiJavascript, categoria: "Frontend" },
-  { nome: "React", icone: SiReact, categoria: "Frontend" },
-  { nome: "Git", icone: SiGit, categoria: "Ferramentas" },
 ];
 
 // Linha de apoio exibida abaixo do título da seção Projetos

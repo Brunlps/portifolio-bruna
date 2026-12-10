@@ -2,7 +2,7 @@ import { FiArrowUp } from "react-icons/fi";
 import { profile, socials } from "../data/portfolio";
 
 const foco =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-700 dark:focus-visible:outline-lime-400";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordo dark:focus-visible:outline-dourado-claro";
 
 // lg:pb-28 deixa espaço para o DockNav (fixo embaixo da tela) não cobrir o rodapé
 const Footer = () => (
@@ -20,7 +20,7 @@ const Footer = () => (
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 text-sm text-zinc-700 transition-colors hover:text-lime-700 motion-reduce:transition-none dark:text-zinc-300 dark:hover:text-lime-400 ${foco}`}
+              className={`inline-flex items-center gap-2 text-sm text-zinc-700 transition-colors hover:text-bordo motion-reduce:transition-none dark:text-zinc-300 dark:hover:text-dourado-claro ${foco}`}
             >
               <Icone aria-hidden="true" size={20} />
               {nome}
@@ -31,7 +31,7 @@ const Footer = () => (
 
       <a
         href="#inicio"
-        className={`inline-flex items-center gap-2 text-sm text-zinc-700 transition-colors hover:text-lime-700 motion-reduce:transition-none dark:text-zinc-300 dark:hover:text-lime-400 ${foco}`}
+        className={`inline-flex items-center gap-2 text-sm text-zinc-700 transition-colors hover:text-bordo motion-reduce:transition-none dark:text-zinc-300 dark:hover:text-dourado-claro ${foco}`}
       >
         Voltar ao topo
         <FiArrowUp aria-hidden="true" size={18} />
