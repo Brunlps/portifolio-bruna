@@ -91,3 +91,35 @@
     opacity: 1;
   }
 }
+
+/* Ondas (componente Ondas.jsx): cada camada desliza meia largura e volta, sem salto */
+@keyframes ondas-deriva {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.onda-lenta {
+  animation: ondas-deriva 20s linear infinite;
+}
+
+.onda-media {
+  animation: ondas-deriva 9s linear infinite reverse;
+}
+
+.onda-rapida {
+  animation: ondas-deriva 14s linear infinite;
+}
+
+/* Quem pediu menos movimento: ondas paradas */
+@media (prefers-reduced-motion: reduce) {
+  .onda-lenta,
+  .onda-media,
+  .onda-rapida {
+    animation: none;
+  }
+}
