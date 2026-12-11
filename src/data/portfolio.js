@@ -95,10 +95,13 @@ export const stack = [
 export const projetosIntro =
   "Alguns trabalhos que mostram o que posso criar para o seu negócio: sites que apresentam a sua marca, funcionam bem no celular e ajudam o cliente a chegar até você.";
 
-// `demo` é null quando o projeto não tem versão publicada
+// `demo` é null quando o projeto não tem versão publicada.
+// `imagem` é um print do projeto (public/projetos/, 960×600); `imagemAlt` descreve a imagem
 export const featuredProjects = [
   {
     slug: "projeto-fashion",
+    imagem: "/projetos/fashion.jpg",
+    imagemAlt: "Tela inicial do site Fashion: uma mulher de casaco rosa e a chamada “Let’s explore unique clothes”, com o botão Shop Now",
     titulo: "Fashion",
     descricao: "Página de apresentação para uma loja de roupas: mostra as novidades, destaca as promoções e convida o visitante a se cadastrar para receber ofertas. Projeto de exemplo, feito em equipe.",
     tecnologias: ["HTML", "Tailwind CSS"],
@@ -107,6 +110,8 @@ export const featuredProjects = [
   },
   {
     slug: "react-fakestore",
+    imagem: "/projetos/react-fakestore.jpg",
+    imagemAlt: "Tela do React Fakestore: barra de busca, filtros por categoria e ordenação, e a grade de produtos com foto, nota e preço",
     titulo: "React Fakestore",
     descricao: "Vitrine de loja virtual em que o cliente encontra os produtos com facilidade, filtrando por categoria. Ideal para quem quer mostrar um catálogo on-line.",
     tecnologias: ["React", "JavaScript", "Tailwind CSS"],
@@ -115,6 +120,8 @@ export const featuredProjects = [
   },
   {
     slug: "meow-cafe",
+    imagem: "/projetos/meow-cafe.jpg",
+    imagemAlt: "Tela inicial do site Meow Café: título “Meow Café”, um café cremoso com um gatinho e o botão Delivery",
     titulo: "Meow Café",
     descricao: "Site para um café: apresenta o cardápio com preços, explica como pedir pelo delivery e facilita a reserva. Abre bem no celular, onde a maioria dos clientes procura. Projeto de exemplo.",
     tecnologias: ["Tailwind CSS", "JavaScript", "React"],
