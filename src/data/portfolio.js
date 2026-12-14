@@ -96,10 +96,12 @@ export const projetosIntro =
   "Alguns trabalhos que mostram o que posso criar para o seu negócio: sites que apresentam a sua marca, funcionam bem no celular e ajudam o cliente a chegar até você.";
 
 // `demo` é null quando o projeto não tem versão publicada.
+// `categoria` alimenta as abas de filtro do carrossel.
 // `imagem` é um print do projeto (public/projetos/, 960×600); `imagemAlt` descreve a imagem
 export const featuredProjects = [
   {
     slug: "projeto-fashion",
+    categoria: "Web & Landing",
     imagem: "/projetos/fashion.jpg",
     imagemAlt: "Tela inicial do site Fashion: uma mulher de casaco rosa e a chamada “Let’s explore unique clothes”, com o botão Shop Now",
     titulo: "Fashion",
@@ -110,6 +112,7 @@ export const featuredProjects = [
   },
   {
     slug: "react-fakestore",
+    categoria: "Aplicações React",
     imagem: "/projetos/react-fakestore.jpg",
     imagemAlt: "Tela do React Fakestore: barra de busca, filtros por categoria e ordenação, e a grade de produtos com foto, nota e preço",
     titulo: "React Fakestore",
@@ -120,6 +123,7 @@ export const featuredProjects = [
   },
   {
     slug: "meow-cafe",
+    categoria: "Web & Landing",
     imagem: "/projetos/meow-cafe.jpg",
     imagemAlt: "Tela inicial do site Meow Café: título “Meow Café”, um café cremoso com um gatinho e o botão Delivery",
     titulo: "Meow Café",
